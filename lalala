@@ -1,0 +1,271 @@
+-- NatHub GUI yaratish
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local AutoClickBtn = Instance.new("TextButton")
+local AntiAfkBtn = Instance.new("TextButton")
+local Credits = Instance.new("TextLabel")
+
+-- GUI-ni ekranga ulash
+ScreenGui.Name = "NatHub"
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ResetOnSpawn = false
+
+-- Asosiy Menyuni Sozlash (Boshida yashirin bo'ladi)
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Position = UDim2.new(0.7, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 250, 0, 300)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = false -- Kalit kiritilmaguncha ko'rinmaydi
+
+-- Sarlavha (NatHub)
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+Title.Size = UDim2.new(1, 0, 0, 40)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "NatHub"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 22.000
+
+-- Auto Clicker Tugmasi
+AutoClickBtn.Name = "AutoClickBtn"
+AutoClickBtn.Parent = MainFrame
+AutoClickBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+AutoClickBtn.Position = UDim2.new(0.05, 0, 0.2, 0)
+AutoClickBtn.Size = UDim2.new(0.9, 0, 0, 50)
+AutoClickBtn.Font = Enum.Font.SourceSans
+AutoClickBtn.Text = "Auto Clicker: OFF"
+AutoClickBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AutoClickBtn.TextSize = 18.000
+
+-- Anti-AFK Tugmasi
+AntiAfkBtn.Name = "AntiAfkBtn"
+AntiAfkBtn.Parent = MainFrame
+AntiAfkBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+AntiAfkBtn.Position = UDim2.new(0.05, 0, 0.45, 0)
+AntiAfkBtn.Size = UDim2.new(0.9, 0, 0, 50)
+AntiAfkBtn.Font = Enum.Font.SourceSans
+AntiAfkBtn.Text = "Anti-AFK: OFF"
+AntiAfkBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AntiAfkBtn.TextSize = 18.000
+
+-- Mualliflik huquqi
+Credits.Name = "Credits"
+Credits.Parent = MainFrame
+Credits.BackgroundTransparency = 1.000
+Credits.Position = UDim2.new(0, 0, 0.85, 0)
+Credits.Size = UDim2.new(1, 0, 0, 30)
+Credits.Font = Enum.Font.SourceSansItalic
+Credits.Text = "by: NatHub Team"
+Credits.TextColor3 = Color3.fromRGB(150, 150, 150)
+Credits.TextSize = 14.000
+
+--- ========================================== ---
+---               KEY SYSTEM OYNASI            ---
+--- ========================================== ---
+
+local CorrectKey = "nathubkeygg" -- Yangi kalit o'rnatildi
+local KeyLink = "https://linkvertise.com/7108203/NSCrjCcJrpCA?o=sharing#goog_fullscreen_ad" -- Siz bergan yangi Linkvertise havolasi
+
+local KeyFrame = Instance.new("Frame")
+local KeyTitle = Instance.new("TextLabel")
+local KeyBox = Instance.new("TextBox")
+local CheckKeyBtn = Instance.new("TextButton")
+local GetKeyBtn = Instance.new("TextButton")
+
+KeyFrame.Name = "KeyFrame"
+KeyFrame.Parent = ScreenGui
+KeyFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+KeyFrame.Position = UDim2.new(0.4, 0, 0.35, 0)
+KeyFrame.Size = UDim2.new(0, 300, 0, 200)
+KeyFrame.Active = true
+KeyFrame.Draggable = true
+
+KeyTitle.Name = "KeyTitle"
+KeyTitle.Parent = KeyFrame
+KeyTitle.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+KeyTitle.Size = UDim2.new(1, 0, 0, 40)
+KeyTitle.Font = Enum.Font.SourceSansBold
+KeyTitle.Text = "NatHub | Key System"
+KeyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyTitle.TextSize = 20.000
+
+KeyBox.Name = "KeyBox"
+KeyBox.Parent = KeyFrame
+KeyBox.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+KeyBox.Position = UDim2.new(0.05, 0, 0.3, 0)
+KeyBox.Size = UDim2.new(0.9, 0, 0, 40)
+KeyBox.Font = Enum.Font.SourceSans
+KeyBox.PlaceholderText = "Enter Key Here..."
+KeyBox.Text = ""
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.TextSize = 16.000
+
+CheckKeyBtn.Name = "CheckKeyBtn"
+CheckKeyBtn.Parent = KeyFrame
+CheckKeyBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
+CheckKeyBtn.Position = UDim2.new(0.05, 0, 0.6, 0)
+CheckKeyBtn.Size = UDim2.new(0.42, 0, 0, 40)
+CheckKeyBtn.Font = Enum.Font.SourceSansBold
+CheckKeyBtn.Text = "Check Key"
+CheckKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CheckKeyBtn.TextSize = 16.000
+
+GetKeyBtn.Name = "GetKeyBtn"
+GetKeyBtn.Parent = KeyFrame
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(50, 100, 150)
+GetKeyBtn.Position = UDim2.new(0.53, 0, 0.6, 0)
+GetKeyBtn.Size = UDim2.new(0.42, 0, 0, 40)
+GetKeyBtn.Font = Enum.Font.SourceSansBold
+GetKeyBtn.Text = "Get Key"
+GetKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+GetKeyBtn.TextSize = 16.000
+
+-- Kalitni tekshirish logikasi
+CheckKeyBtn.MouseButton1Click:Connect(function()
+    if KeyBox.Text == CorrectKey then
+        CheckKeyBtn.Text = "Correct! Loading..."
+        CheckKeyBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+        task.wait(1)
+        KeyFrame:Destroy() -- Kalit oynasini o'chirish
+        MainFrame.Visible = true -- Asosiy menyuni ochish
+    else
+        CheckKeyBtn.Text = "Wrong Key!"
+        CheckKeyBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+        task.wait(1.5)
+        CheckKeyBtn.Text = "Check Key"
+        CheckKeyBtn.BackgroundColor3 = Color3.fromRGB(50, 150, 50)
+    end
+end)
+
+-- Linkvertise havolasini clipboardga nusxalash
+GetKeyBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard(KeyLink)
+        GetKeyBtn.Text = "Copied Link!"
+    elseif toclipboard then
+        toclipboard(KeyLink)
+        GetKeyBtn.Text = "Copied Link!"
+    else
+        GetKeyBtn.Text = "Not Supported"
+    end
+    task.wait(2)
+    GetKeyBtn.Text = "Get Key"
+end)
+
+--- ========================================== ---
+---        ANTI-SPAM VA MAXSUS CAPTCHA O'CHIRISH --
+--- ========================================== ---
+
+task.spawn(function()
+    local playerGui = game.Players.LocalPlayer:WaitForChild("PlayerGui", 5)
+    
+    if playerGui then
+        local coinInPlayerGui = playerGui:FindFirstChild("Coin")
+        if coinInPlayerGui then
+            local antispam1 = coinInPlayerGui:FindFirstChild("antispam")
+            if antispam1 then antispam1:Destroy() end
+        end
+    end
+
+    local starterGui = game:GetService("StarterGui")
+    if starterGui then
+        local coinInStarterGui = starterGui:FindFirstChild("Coin")
+        if coinInStarterGui then
+            local antispam2 = coinInStarterGui:FindFirstChild("antispam")
+            if antispam2 then antispam2:Destroy() end
+        end
+    end
+
+    local captchaTargetName = "8AshXgANGUWTdsLWN9LbzxCuxLGAFyAL52fZEhA4uNrY"
+    
+    while true do
+        if playerGui then
+            local targetCaptcha = playerGui:FindFirstChild(captchaTargetName, true)
+            if targetCaptcha then
+                targetCaptcha:Destroy()
+                print("NatHub: Captcha ob'ekti o'chirildi!")
+            end
+        end
+        task.wait(0.3)
+    end
+end)
+
+--- ========================================== ---
+---               FUNKSIYALAR                  ---
+--- ========================================== ---
+
+local autoClicking = false
+local antiAfkEnabled = false
+
+local function getImageButton()
+    local playerGui = game.Players.LocalPlayer:FindFirstChild("PlayerGui")
+    if playerGui then
+        local coin = playerGui:FindFirstChild("Coin")
+        if coin then
+            return coin:FindFirstChild("ImageButtonCoin")
+        end
+    end
+    return nil
+end
+
+-- Bypassed Auto Clicker Logikasi
+AutoClickBtn.MouseButton1Click:Connect(function()
+    autoClicking = not autoClicking
+    if autoClicking then
+        AutoClickBtn.Text = "Auto Clicker: ON"
+        AutoClickBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+        
+        task.spawn(function()
+            local VirtualInputManager = game:GetService("VirtualInputManager")
+            local rand = Random.new()
+            
+            while autoClicking do
+                local targetButton = getImageButton()
+                if targetButton and targetButton:IsA("ImageButton") and targetButton.Visible then
+                    local absPos = targetButton.AbsolutePosition
+                    local absSize = targetButton.AbsoluteSize
+                    local clickX = absPos.X + (absSize.X / 2)
+                    local clickY = absPos.Y + (absSize.Y / 2) + 36
+                    
+                    VirtualInputManager:SendMouseButtonEvent(clickX, clickY, 0, true, game, 0)
+                    VirtualInputManager:SendMouseButtonEvent(clickX, clickY, 0, false, game, 0)
+                else
+                    local viewportSize = workspace.CurrentCamera.ViewportSize
+                    VirtualInputManager:SendMouseButtonEvent(viewportSize.X / 2, viewportSize.Y / 2, 0, true, game, 0)
+                    VirtualInputManager:SendMouseButtonEvent(viewportSize.X / 2, viewportSize.Y / 2, 0, false, game, 0)
+                end
+                
+                local randomDelay = rand:NextNumber(0.03, 0.6)
+                task.wait(randomDelay)
+            end
+        end)
+    else
+        AutoClickBtn.Text = "Auto Clicker: OFF"
+        AutoClickBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    end
+end)
+
+-- Anti-AFK Logikasi
+AntiAfkBtn.MouseButton1Click:Connect(function()
+    antiAfkEnabled = not antiAfkEnabled
+    if antiAfkEnabled then
+        AntiAfkBtn.Text = "Anti-AFK: ON"
+        AntiAfkBtn.BackgroundColor3 = Color3.fromRGB(50, 200, 50)
+        
+        local VirtualUser = game:GetService("VirtualUser")
+        game:GetService("Players").LocalPlayer.Idled:Connect(function()
+            if antiAfkEnabled then
+                VirtualUser:CaptureController()
+                VirtualUser:ClickButton2(Vector2.new(0,0))
+            end
+        end)
+    else
+        AntiAfkBtn.Text = "Anti-AFK: OFF"
+        AntiAfkBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+    end
+end)
